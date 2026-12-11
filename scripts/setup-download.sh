@@ -58,6 +58,7 @@ os="$(uname -s)"
 git clone https://github.com/sofa-framework/sofa.git src
 git -C src checkout "$sofa_target"
 git clone https://github.com/SofaComplianceRobotics/SofaRobotics.CI.Tools.git tools
+git switch pr_runSofapythonlinking
 rm -r src/tools/postinstall-fixup
 mv tools/postinstall-fixup src/tools/postinstall-fixup
 rm src/applications/projects/runSofa/CMakeLists.txt
