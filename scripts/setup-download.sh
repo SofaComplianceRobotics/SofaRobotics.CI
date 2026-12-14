@@ -60,6 +60,8 @@ git -C src checkout "$sofa_target"
 git clone https://github.com/SofaComplianceRobotics/SofaRobotics.CI.Tools.git tools
 rm -r src/tools/postinstall-fixup
 mv tools/postinstall-fixup src/tools/postinstall-fixup
+rm src/applications/projects/runSofa/CMakeLists.txt
+mv tools/runSofa/CMakeLists.txt src/applications/projects/runSofa/CMakeLists.txt
 
 # Rename project to SOFA-Robotics
 perl -pi -e 'BEGIN { $sofa_version = shift @ARGV } s/CPACK_PACKAGE_NAME "SOFA v\$\{CPACK_PACKAGE_VERSION\}/CPACK_PACKAGE_NAME "SOFA-Robotics-$sofa_version/g' "$sofa_version" src/CMakeLists.txt
