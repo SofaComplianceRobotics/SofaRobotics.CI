@@ -44,7 +44,7 @@ jobs:
           sofa_version: main-unstable
           plugins_repos: |
             {"https://github.com/sofa-framework/BeamAdapter.git": "master",
-            "https://github.com/SofaComplianceRobotics/SofaPython3.git": "pr_macoslinkingfix",
+            "https://github.com/SofaComplianceRobotics/SofaPython3.git": "pr_bundlepython",
             "https://github.com/SofaDefrost/SoftRobots.git": "master",
             "https://github.com/SofaDefrost/SoftRobots.Inverse.git": "main",
             "https://github.com/SofaDefrost/Cosserat.git": "master",
