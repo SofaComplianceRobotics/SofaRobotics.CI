@@ -60,6 +60,8 @@ git -C src checkout "$sofa_target"
 git clone https://github.com/SofaComplianceRobotics/SofaRobotics.CI.Tools.git tools
 cd tools
 git switch pr_runSofapythonlinking
+cd tools
+git switch pr_runSofapythonlinking
 cd ..
 rm -r src/tools/postinstall-fixup
 mv tools/postinstall-fixup src/tools/postinstall-fixup
