@@ -76,6 +76,18 @@ runs:
         shell: bash
         run: ./scripts/setup-ninja-compile.sh build
 
+      - name: Download SofaGLFW bindings documentation
+        shell: bash
+        run: |
+          url_pyfiles="https://github.com/SofaComplianceRobotics/SofaGLFW/releases/download/release-robotics-with-imgui/sofaimgui-doc.zip"
+          echo "Downloading SofaGLFW Python bindings from $url_pyfiles"
+          curl --fail --show-error -L --output sofaimgui-doc.zip "$url_pyfiles"
+
+          # Unzip and move to the SofaPython3/lib/python3/site-packages/Sofa
+          7z x sofaimgui-doc.zip -o./sofaimgui-doc -y
+          mv sofaimgui-doc/stubs/Sofa/ImGui build/plugins/SofaPython3/lib/python3/site-packages/Sofa
+          ls -la build/plugins/SofaPython3/lib/python3/site-packages/Sofa
+
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
