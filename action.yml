@@ -81,10 +81,6 @@ runs:
 
           # Unzip and move to the SofaPython3/lib/python3/site-packages/Sofa
           7z x sofaimgui-doc.zip -o./sofaimgui-doc -y
-          ls -la sofaimgui-doc
-          ls -la build/
-          ls -la build/plugins
-          ls -la build/plugins/SofaPython3/lib/
           [ -d build/plugins/SofaPython3/lib/python3/site-packages/Sofa ] || mkdir -p build/plugins/SofaPython3/lib/python3/site-packages/Sofa
           mv sofaimgui-doc/stubs/Sofa/ImGui build/plugins/SofaPython3/lib/python3/site-packages/Sofa
           ls -la build/plugins/SofaPython3/lib/python3/site-packages/Sofa
