@@ -72,10 +72,6 @@ runs:
         shell: bash
         run: ./scripts/setup-cmake-configure.sh build src plugins "${{ inputs.python_version }}" 
         
-      - name: Compile
-        shell: bash
-        run: ./scripts/setup-ninja-compile.sh build
-
       - name: Download SofaGLFW bindings documentation
         shell: bash
         run: |
@@ -85,8 +81,19 @@ runs:
 
           # Unzip and move to the SofaPython3/lib/python3/site-packages/Sofa
           7z x sofaimgui-doc.zip -o./sofaimgui-doc -y
+          ls -la sofaimgui-doc
+          ls -la build/
+          ls -la build/plugins
+          ls -la build/plugins/SofaPython3/lib/
+          ls -la build/plugins/SofaPython3/lib/python3/site-packages
+          ls -la build/plugins/SofaPython3/lib/python3/site-packages/Sofa
+          [ -d build/plugins/SofaPython3/lib/python3/site-packages/Sofa ] || mkdir build/plugins/SofaPython3/lib/python3/site-packages/Sofa
           mv sofaimgui-doc/stubs/Sofa/ImGui build/plugins/SofaPython3/lib/python3/site-packages/Sofa
           ls -la build/plugins/SofaPython3/lib/python3/site-packages/Sofa
+
+      - name: Compile
+        shell: bash
+        run: ./scripts/setup-ninja-compile.sh build
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
