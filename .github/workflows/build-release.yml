@@ -4,11 +4,9 @@ name: Build release
 on:
   # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
-    branches: [ "main" ]
+    branches: [ "v26.12" ]
   pull_request:
-    branches: [ "main" ]
-  schedule:
-    - cron: '0 0 * * SUN' 
+    branches: [ "v26.12" ] 
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -41,15 +39,16 @@ jobs:
         uses: ./
         with:
           os: ${{matrix.os}}
-          sofa_version: main-unstable
+          sofa_target: 204b7fd45d03f5851a2373b871f39ffe00ca446e
+          sofa_version: v26.12
           plugins_repos: |
-            {"https://github.com/sofa-framework/BeamAdapter.git": "master",
+            {"https://github.com/sofa-framework/BeamAdapter.git": "405845d5adace0225c884703fcc46d901a85ac2a",
             "https://github.com/SofaComplianceRobotics/SofaPython3.git": "pr_bundlepython",
-            "https://github.com/SofaDefrost/SoftRobots.git": "master",
-            "https://github.com/SofaDefrost/SoftRobots.Inverse.git": "main",
-            "https://github.com/SofaDefrost/Cosserat.git": "master",
-            "https://github.com/SofaDefrost/STLIB.git": "master",
-            "https://github.com/SofaComplianceRobotics/SofaGLFW.git": "robotics"
+            "https://github.com/SofaDefrost/SoftRobots.git": "4e5345818ea7673f21cd5cc9bdf3d6c91820d7bf",
+            "https://github.com/SofaDefrost/SoftRobots.Inverse.git": "38b5713e8b1eafdc29add5d057f11cebba544b5b",
+            "https://github.com/SofaDefrost/Cosserat.git": "dce825e3aea5871c3be90f303f8b342f9e0d928f",
+            "https://github.com/SofaDefrost/STLIB.git": "75f24c4295edf9244a2b3160f64f65a73868a89c",
+            "https://github.com/SofaComplianceRobotics/SofaGLFW.git": "robotics-v26.12"
             }
 
   release:
